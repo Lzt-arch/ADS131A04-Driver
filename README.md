@@ -22,8 +22,8 @@
 
 | 文件夹 | 说明 |
 |--------|------|
-| `ADS131A0x` | 采样相关的程序 |
-| `ADS_FFT` | 后续数据处理的程序 |
+| [`ADS131A0x`](driver/ADS131A0x) | 采样相关的程序 |
+| [`ADS_FFT`](driver/ADS_FFT) | 后续数据处理的程序 |
 
 ---
 
@@ -36,7 +36,9 @@
 - **MCU**：STM32H743IIT6
 - **SPI**：硬件 SPI2
 - **时钟**：TIM4_CH1 输出方波提供 16MHz 时钟
-- 配置参考对应 Word 文档
+- 打开 [STM32H743IIT6 Keil 例程](examples/stm32h743iit6/MDK-ARM/H7ADC.uvprojx)，引脚配置见 [Word 文档](driver/pin-configuration.docx)。
+
+硬件 2.0 及后续版本可用板载 **16.384 MHz** 晶振配合 ADS131A04 的片上振荡电路，采用两级 2 分频及 `OSR=32` 时 ADC 输出数据率最高为 **128 kSPS**，也可改用 STM32 的 `TIM4_CH1` 提供 **16 MHz** 或其他符合芯片规格的时钟。
 
 ---
 
